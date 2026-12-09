@@ -24,6 +24,30 @@
           "value": "链式表达式的值小于 1 时，可排除仅由爱丽丝向鲍勃传递测量结果的有限单向模型。这一检验适用于任意正奇数个输入。"
         }
       },
+      "review": {
+        "boundary_cases": "Oddness excludes n = 0. At n = 1 the consecutive sum is empty and the diagonal and closing events partition the unit mass of the sole input pair. Zero hidden weights and zero response entries satisfy the weak nonnegativity condition.",
+        "correspondence": {
+          "conclusion": "The sum of all diagonal unequal-output probabilities, all consecutive unequal-output probabilities at (i+1,i), and the closing equal-output probability at (1,n) is at least one.",
+          "correspondence": "The ordinary brackets count difference one modulo two, while the final shifted bracket counts equality. Fin n uses x.val + 1 as the paper label, so the parity test and the two index predicates match the displayed terms.",
+          "definitions": "The hidden distribution and both conditional response tables define the finite joint behavior. Binary reversal on even one-based inputs implements the displayed Alice label, and the inequality evaluates the pullback of the raw distribution under that reversal.",
+          "hypotheses": "The same natural input count is odd and hence positive on both sides. A finite hidden type carries a nonnegative normalized weight, and the two binary response tables are nonnegative and normalized in every row, including every raw Alice output in Bob's table.",
+          "reviewer": "site-review-8ejodz8VVaQWUBK-k0oR2L5ifvwv2GTcoGzA0HmT4EY",
+          "scope": "The target concerns arbitrary positive odd input counts and binary outputs under the finite one-way Alice-to-Bob reading of Eq. (7). The even-input symmetry question, nonbinary generalizations and the addition of communication to quantum correlations have their own source coordinates.",
+          "source_statement": "In arXiv:1607.08182v1, § IV A, p. 6, the paragraph after Eq. (25) conjectures validity for any odd number of inputs after Alice's even-input relabelling. Eq. (7) in § II B, p. 4, defines the directed factorization."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the weighting, response, relabelling and chained value locally. The separate proof submission cites the pinned TrureTuring theorem result for the same proposition.",
+        "domains": "The input types are Fin n, both output types are Fin 2, the hidden domain is an arbitrary finite type, and all weights and response entries are real numbers.",
+        "evidence": {
+          "audit_sha256": "7eada837261957b972452f247a2a8a6458387b7c57a10853d91e44b12cb51f8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65a1399e1d8b709d3122f14e48b21aef06a21013c70ac3f20dd71473fbcdc381"
+        },
+        "nonvacuity": "For every positive odd n take a singleton hidden type, assign weight one to it, set Alice's raw bit to the input's flip bit, and set Bob's bit to zero in every row. The normalized responses give displayed Alice bit zero and attain the chained bound one.",
+        "preparer": "site-publication-db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
+        "reviewer": "site-review-8ejodz8VVaQWUBK-k0oR2L5ifvwv2GTcoGzA0HmT4EY",
+        "source_sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36",
+        "target_digest": "7e865f6de189820d6ce21eb7ae7054d57465583776aaea3daee22737c086b45a"
+      },
       "source": {
         "authors": [
           "J. B. Brask",
@@ -35,7 +59,7 @@
         "revision": "db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
         "sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e865f6de189820d6ce21eb7ae7054d57465583776aaea3daee22737c086b45a"
     }
   }
