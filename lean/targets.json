@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172156-F02D-BraskChavesOutcomeCommunicationChainedInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p(a,b\\mid x,y)$ be a finite causal outcome-dependent (COD) model with the factorization in Eq. (7). Bob receives Alice's raw output $a$.\n\n$$\np(a,b\\mid x,y)=\\sum_{\\lambda\\in\\Lambda}\n  w_\\lambda A_x(a\\mid\\lambda)B_y(b\\mid a,\\lambda).\n$$\n\nFor the inequality, use Alice's relabelled output $c=a\\oplus r_x$, with $r_x=1$ at even one-based inputs and $r_x=0$ at odd inputs. Here $\\oplus$ denotes addition modulo two.\n\n$$\nq(c,b\\mid x,y)=p(c\\oplus r_x,b\\mid x,y).\n$$\n\nDoes the following form of Eq. (25) hold for every odd input count and every such model?\n\n$$\n\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)\n+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)\n+q(c=b\\mid 1,n)\\ge 1.\n$$\n\nAn event probability under $q$ sums $q(c,b\\mid x,y)$ over the output pairs satisfying the event.",
+          "title": "The Brask–Chaves conjecture on the chained Bell inequality for odd input counts",
+          "value": "A chained value below one rules out a finite one-way model in which only Alice’s outcome is communicated to Bob. The same test applies at every odd input count."
+        },
+        "zh": {
+          "statement": "设 $p(a,b\\mid x,y)$ 为满足式 (7) 分解的有限因果结果依赖（COD）模型。鲍勃接收爱丽丝的原始输出 $a$。\n\n$$\np(a,b\\mid x,y)=\\sum_{\\lambda\\in\\Lambda}\n  w_\\lambda A_x(a\\mid\\lambda)B_y(b\\mid a,\\lambda).\n$$\n\n计算不等式时，使用爱丽丝重标记后的输出 $c=a\\oplus r_x$。输入从 $1$ 开始编号，偶数输入取 $r_x=1$，奇数输入取 $r_x=0$。这里 $\\oplus$ 表示模 $2$ 加法。\n\n$$\nq(c,b\\mid x,y)=p(c\\oplus r_x,b\\mid x,y).\n$$\n\n当每方的输入数 $n$ 为任意正奇数时，式 (25) 的下列表述是否对所有这样的模型成立？\n\n$$\n\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)\n+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)\n+q(c=b\\mid 1,n)\\ge 1.\n$$\n\n事件在 $q$ 下的概率是对所有满足该事件的输出对，将 $q(c,b\\mid x,y)$ 求和。",
+          "title": "Brask–Chaves 关于奇数个输入的链式贝尔不等式猜想",
+          "value": "链式表达式的值小于 1 时，可排除仅由爱丽丝向鲍勃传递测量结果的有限单向模型。这一检验适用于任意正奇数个输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. B. Brask",
+          "R. Chaves"
+        ],
+        "locator": "§ IV A, “Generalization to more inputs,” p. 6, Eq. (25) and the conjecture in the paragraph immediately following it. The causal outcome-dependent model is Eq. (7) and Fig. 1(c), § II B, pp. 2 and 4.",
+        "path": "README.md",
+        "prior_credit": "Brask and Chaves report vertex-enumeration checks of the relabelled inequality for 3, 5, 7 and 9 inputs in § IV A. The related three-input inequality (22) is from Chaves, Kueng, Brask and Gross, cited as Ref. [20].",
+        "revision": "db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
+        "sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36"
+      },
+      "state": "preparing",
+      "target_digest": "7e865f6de189820d6ce21eb7ae7054d57465583776aaea3daee22737c086b45a"
+    }
+  }
 }
