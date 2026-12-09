@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both parties have inputs $x,y\\in\\{1,\\ldots,n\\}$ for the same positive odd integer $n$. Their raw outputs are $a,b\\in\\{0,1\\}$. The hidden-variable set $\\Lambda$ is finite.",
+      "id": "domains",
+      "lean_fragment": "  ∀ n : ℕ, Odd n → ∀ (α : Type) [Fintype α] (w : α → ℝ)\n    (alice : Fin n → α → Fin 2 → ℝ) (bob : Fin n → α → Fin 2 → Fin 2 → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weights $w_\\lambda$ and both response functions $A_x(a\\mid\\lambda)$ and $B_y(b\\mid a,\\lambda)$ take nonnegative real values. For all applicable indices, including each raw value $a$ in Bob’s normalization,\n\n$$\n\\sum_{\\lambda\\in\\Lambda} w_\\lambda=1",
+      "id": "hidden-weights",
+      "lean_fragment": "  (∀ l, 0 ≤ w l) ∧ (∑ l, w l) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A_x(a\\mid\\lambda)$ and $B_y(b\\mid a,\\lambda)$ take nonnegative real values. For all applicable indices, including each raw value $a$ in Bob’s normalization,\n\n$$\n\\sum_{\\lambda\\in\\Lambda} w_\\lambda=1,\\qquad\n\\sum_{a=0}^1 A_x(a\\mid\\lambda)=1",
+      "id": "alice-response",
+      "lean_fragment": "  (∀ x l a, 0 ≤ alice x l a) ∧ (∀ x l, ∑ a, alice x l a = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_y(b\\mid a,\\lambda)$ take nonnegative real values. For all applicable indices, including each raw value $a$ in Bob’s normalization,\n\n$$\n\\sum_{\\lambda\\in\\Lambda} w_\\lambda=1,\\qquad\n\\sum_{a=0}^1 A_x(a\\mid\\lambda)=1,\\qquad\n\\sum_{b=0}^1 B_y(b\\mid a,\\lambda)=1.\n$$",
+      "id": "bob-response",
+      "lean_fragment": "  (∀ y l a b, 0 ≤ bob y l a b) ∧ (∀ y l a, ∑ b, bob y l a b = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(a,b\\mid x,y)$ be a finite causal outcome-dependent (COD) model with the factorization in Eq. (7). Bob receives Alice's raw output $a$.\n\n$$\np(a,b\\mid x,y)=\\sum_{\\lambda\\in\\Lambda}\n  w_\\lambda A_x(a\\mid\\lambda)B_y(b\\mid a,\\lambda).\n$$",
+      "id": "cod-factorization",
+      "lean_fragment": "  ∑ l, w l * alice x l a * bob y l a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the inequality, use Alice's relabelled output $c=a\\oplus r_x$, with $r_x=1$ at even one-based inputs and $r_x=0$ at odd inputs. Here $\\oplus$ denotes addition modulo two.",
+      "id": "relabel-parity",
+      "lean_fragment": "def BraskChaves.relabel {n : ℕ} (x : Fin n) (a : Fin 2) : Fin 2 :=\n  if x.val % 2 = 0 then a else a.rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q(c,b\\mid x,y)=p(c\\oplus r_x,b\\mid x,y).",
+      "id": "relabelled-distribution",
+      "lean_fragment": "if c ≠ b then p x x (BraskChaves.relabel x c) b else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)",
+      "id": "diagonal-event",
+      "lean_fragment": "(∑ x, ∑ c : Fin 2, ∑ b : Fin 2, if c ≠ b then p x x (BraskChaves.relabel x c) b else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)",
+      "id": "adjacent-event",
+      "lean_fragment": "(∑ x, ∑ y, if x.val = y.val + 1 then\n    ∑ c : Fin 2, ∑ b : Fin 2, if c ≠ b then p x y (BraskChaves.relabel x c) b else 0 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+q(c=b\\mid 1,n)\\ge 1.",
+      "id": "closing-event",
+      "lean_fragment": "  ∑ x, ∑ y, if x.val = 0 ∧ y.val + 1 = n then\n    ∑ c : Fin 2, ∑ b : Fin 2, if c = b then p x y (BraskChaves.relabel x c) b else 0 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following form of Eq. (25) hold for every odd input count and every such model?\n\n$$\n\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)\n+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)\n+q(c=b\\mid 1,n)\\ge 1.\n$$",
+      "id": "lower-bound",
+      "lean_fragment": "    BraskChaves.IsCODModel w alice bob → 1 ≤ BraskChaves.chainedValue n (BraskChaves.codBehaviour w alice bob)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the binary event formula of Eq. (25) for all positive odd input counts and all finite one-way COD models of Eq. (7). It distinguishes the raw Alice bit received by Bob from the bit relabelled inside the inequality.",
+      "credit": "J. B. Brask and R. Chaves posed the odd-input conjecture in arXiv:1607.08182v1 and reported checks at 3, 5, 7 and 9 inputs. They credit Braunstein and Caves in Ref. [51] for the underlying chained inequality and cite Chaves, Kueng, Brask and Gross in Ref. [20] for the related three-input result. The fixed TrureTuring result supplies the full proof for the registered finite model.",
+      "motivation": "A chained value below one rules out a finite classical model in which Bob receives only Alice's outcome as communication. The conjecture supplies the same test for every odd input count.",
+      "statement": "Let $p(a,b\\mid x,y)$ be a finite causal outcome-dependent (COD) model with the factorization in Eq. (7). Bob receives Alice's raw output $a$.\n\n$$\np(a,b\\mid x,y)=\\sum_{\\lambda\\in\\Lambda}\n  w_\\lambda A_x(a\\mid\\lambda)B_y(b\\mid a,\\lambda).\n$$\n\nFor the inequality, use Alice's relabelled output $c=a\\oplus r_x$, with $r_x=1$ at even one-based inputs and $r_x=0$ at odd inputs. Here $\\oplus$ denotes addition modulo two.\n\n$$\nq(c,b\\mid x,y)=p(c\\oplus r_x,b\\mid x,y).\n$$\n\nDoes the following form of Eq. (25) hold for every odd input count and every such model?\n\n$$\n\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)\n+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)\n+q(c=b\\mid 1,n)\\ge 1.\n$$\n\nAn event probability under $q$ sums $q(c,b\\mid x,y)$ over the output pairs satisfying the event.",
+      "title": "The Brask–Chaves conjecture on the chained Bell inequality for odd input counts"
+    },
+    "zh": {
+      "contribution": "冻结目标在式 (7) 的有限单向因果结果依赖模型中，用二元输出事件写出式 (25) 的普遍下界。鲍勃以爱丽丝的原始输出为条件，计算不等式时按爱丽丝输入的奇偶性重标记该输出。",
+      "credit": "J. B. Brask 和 R. Chaves 在 arXiv:1607.08182v1 提出奇数输入猜想，并报告对 3、5、7、9 个输入的检查。原文将基础链式不等式归于文献 [51] 的 Braunstein 和 Caves，将相关三输入结果归于文献 [20] 的 Chaves、Kueng、Brask 和 Gross。固定提交中的 TrureTuring 声明给出了登记的有限模型下的完整证明。",
+      "motivation": "链式表达式小于一时，可以排除只允许鲍勃接收爱丽丝测量结果的有限经典模型。猜想把这一检验推广到每方具有任意正奇数个输入的情形。",
+      "statement": "设 $p(a,b\\mid x,y)$ 为满足式 (7) 分解的有限因果结果依赖（COD）模型。鲍勃接收爱丽丝的原始输出 $a$。\n\n$$\np(a,b\\mid x,y)=\\sum_{\\lambda\\in\\Lambda}\n  w_\\lambda A_x(a\\mid\\lambda)B_y(b\\mid a,\\lambda).\n$$\n\n计算不等式时，使用爱丽丝重标记后的输出 $c=a\\oplus r_x$。输入从 $1$ 开始编号，偶数输入取 $r_x=1$，奇数输入取 $r_x=0$。这里 $\\oplus$ 表示模 $2$ 加法。\n\n$$\nq(c,b\\mid x,y)=p(c\\oplus r_x,b\\mid x,y).\n$$\n\n当每方的输入数 $n$ 为任意正奇数时，式 (25) 的下列表述是否对所有这样的模型成立？\n\n$$\n\\sum_{i=1}^{n}q(c\\ne b\\mid i,i)\n+\\sum_{i=1}^{n-1}q(c\\ne b\\mid i+1,i)\n+q(c=b\\mid 1,n)\\ge 1.\n$$\n\n事件在 $q$ 下的概率是对所有满足该事件的输出对，将 $q(c,b\\mid x,y)$ 求和。",
+      "title": "Brask–Chaves 关于奇数个输入的链式贝尔不等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172156-F02D-BraskChavesOutcomeCommunicationChainedInequality",
+  "review_scope": {
+    "boundary_cases": "Oddness excludes n = 0. At n = 1 the consecutive sum is empty and the diagonal and closing events partition the unit mass of the sole input pair. Zero hidden weights and zero response entries satisfy the weak nonnegativity condition.",
+    "correspondence": {
+      "conclusion": "The sum of all diagonal unequal-output probabilities, all consecutive unequal-output probabilities at (i+1,i), and the closing equal-output probability at (1,n) is at least one.",
+      "correspondence": "The ordinary brackets count difference one modulo two, while the final shifted bracket counts equality. Fin n uses x.val + 1 as the paper label, so the parity test and the two index predicates match the displayed terms.",
+      "definitions": "The hidden distribution and both conditional response tables define the finite joint behavior. Binary reversal on even one-based inputs implements the displayed Alice label, and the inequality evaluates the pullback of the raw distribution under that reversal.",
+      "hypotheses": "The same natural input count is odd and hence positive on both sides. A finite hidden type carries a nonnegative normalized weight, and the two binary response tables are nonnegative and normalized in every row, including every raw Alice output in Bob's table.",
+      "reviewer": "site-review-8ejodz8VVaQWUBK-k0oR2L5ifvwv2GTcoGzA0HmT4EY",
+      "scope": "The target concerns arbitrary positive odd input counts and binary outputs under the finite one-way Alice-to-Bob reading of Eq. (7). The even-input symmetry question, nonbinary generalizations and the addition of communication to quantum correlations have their own source coordinates.",
+      "source_statement": "In arXiv:1607.08182v1, § IV A, p. 6, the paragraph after Eq. (25) conjectures validity for any odd number of inputs after Alice's even-input relabelling. Eq. (7) in § II B, p. 4, defines the directed factorization."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the weighting, response, relabelling and chained value locally. The separate proof submission cites the pinned TrureTuring theorem result for the same proposition.",
+    "domains": "The input types are Fin n, both output types are Fin 2, the hidden domain is an arbitrary finite type, and all weights and response entries are real numbers.",
+    "nonvacuity": "For every positive odd n take a singleton hidden type, assign weight one to it, set Alice's raw bit to the input's flip bit, and set Bob's bit to zero in every row. The normalized responses give displayed Alice bit zero and attain the chained bound one.",
+    "preparer": "site-publication-db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
+    "reviewer": "site-review-8ejodz8VVaQWUBK-k0oR2L5ifvwv2GTcoGzA0HmT4EY",
+    "source_sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36",
+    "target_digest": "7e865f6de189820d6ce21eb7ae7054d57465583776aaea3daee22737c086b45a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. B. Brask",
+      "R. Chaves"
+    ],
+    "locator": "§ IV A, “Generalization to more inputs,” p. 6, Eq. (25) and the conjecture in the paragraph immediately following it. The causal outcome-dependent model is Eq. (7) and Fig. 1(c), § II B, pp. 2 and 4.",
+    "path": "README.md",
+    "prior_credit": "Brask and Chaves report vertex-enumeration checks of the relabelled inequality for 3, 5, 7 and 9 inputs in § IV A. The related three-input inequality (22) is from Chaves, Kueng, Brask and Gross, cited as Ref. [20].",
+    "revision": "db2cb2754a296eec631ad2f5b93bd3e07d0c1881",
+    "sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36"
+  },
+  "source_digest": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36",
+  "sources": {
+    "README.md": {
+      "sha256": "47f5bb288c6abdcaada0c9d893b033b7cabe01b50c478eb3334724e278347b36"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- Nonnegative normalized hidden weights and conditional response probabilities. -/\ndef BraskChaves.IsCODModel {n : ℕ} {α : Type} [Fintype α] (w : α → ℝ)\n    (alice : Fin n → α → Fin 2 → ℝ) (bob : Fin n → α → Fin 2 → Fin 2 → ℝ) : Prop :=\n  (∀ l, 0 ≤ w l) ∧ (∑ l, w l) = 1 ∧\n  (∀ x l a, 0 ≤ alice x l a) ∧ (∀ x l, ∑ a, alice x l a = 1) ∧\n  (∀ y l a b, 0 ≤ bob y l a b) ∧ (∀ y l a, ∑ b, bob y l a b = 1)\n\n/-- The COD factorization: Bob receives Alice's raw output. -/\nnoncomputable def BraskChaves.codBehaviour {n : ℕ} {α : Type} [Fintype α] (w : α → ℝ)\n    (alice : Fin n → α → Fin 2 → ℝ) (bob : Fin n → α → Fin 2 → Fin 2 → ℝ)\n    (x y : Fin n) (a b : Fin 2) : ℝ :=\n  ∑ l, w l * alice x l a * bob y l a b\n\n/-- Source input `x.val + 1` is even exactly when this binary output is flipped. -/\ndef BraskChaves.relabel {n : ℕ} (x : Fin n) (a : Fin 2) : Fin 2 :=\n  if x.val % 2 = 0 then a else a.rev\n\n/-- Equation (25). The two index predicates select the consecutive pairs and the closing\npair `(0, n - 1)`; all outcome events are summed explicitly after Alice's relabelling. -/\nnoncomputable def BraskChaves.chainedValue (n : ℕ) (p : Fin n → Fin n → Fin 2 → Fin 2 → ℝ) : ℝ :=\n  (∑ x, ∑ c : Fin 2, ∑ b : Fin 2, if c ≠ b then p x x (BraskChaves.relabel x c) b else 0) +\n  (∑ x, ∑ y, if x.val = y.val + 1 then\n    ∑ c : Fin 2, ∑ b : Fin 2, if c ≠ b then p x y (BraskChaves.relabel x c) b else 0 else 0) +\n  ∑ x, ∑ y, if x.val = 0 ∧ y.val + 1 = n then\n    ∑ c : Fin 2, ∑ b : Fin 2, if c = b then p x y (BraskChaves.relabel x c) b else 0 else 0\n\n/-- The relabelled chained inequality for every odd number of inputs and every finite COD\nmodel, including arbitrary stochastic responses and zero hidden-variable weights. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → ∀ (α : Type) [Fintype α] (w : α → ℝ)\n    (alice : Fin n → α → Fin 2 → ℝ) (bob : Fin n → α → Fin 2 → Fin 2 → ℝ),\n    BraskChaves.IsCODModel w alice bob → 1 ≤ BraskChaves.chainedValue n (BraskChaves.codBehaviour w alice bob)\n",
+    "state": "preparing",
+    "target_digest": "7e865f6de189820d6ce21eb7ae7054d57465583776aaea3daee22737c086b45a"
+  },
+  "target_id": "proposition"
+}
